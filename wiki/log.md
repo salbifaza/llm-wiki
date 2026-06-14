@@ -33,3 +33,11 @@ Each entry follows this format:
 - **Pages created**: none
 - **Pages updated**: CLAUDE.md (purpose + tagging taxonomy), README.md, wiki/index.md
 - **Notes**: Raw source added: `raw/tonbi-hermes-llm-wiki-multiagent-workflow.md` (YouTube transcript — Tonbi's AI Garage, 2026-06-08, multi-agent LLM wiki maintenance workflow). Ready for first ingest.
+
+
+### 2026-06-14 23:10 — Ingest
+
+- **Source/Trigger**: hermes-lcm-lossless-context-management — https://the-agent-report.com/2026/06/hermes-agent-188k-stars-90k-skills-ecosystem-june2026 + https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5
+- **Pages created**: entities/hermes-lcm, concepts/context-engine-plugin-slot, summaries/hermes-lcm-lossless-context-management
+- **Pages updated**: wiki/index.md, wiki/log.md
+- **Notes**: First ingest on a previously empty wiki (0 → 3 pages). v0.16 plugin-slot page is designed as a focused slot-specific page that complements any later broader plugin-architecture page. Confidence high on all 3 pages (two named sources, official release notes + community press).

@@ -34,12 +34,12 @@ Master catalog of all wiki pages. Every page in the wiki must have an entry here
 
 ## Statistics
 
-- **Total pages**: 0
-- **Concepts**: 0
-- **Entities**: 0
-- **Summaries**: 0
+- **Total pages**: 3
+- **Concepts**: 1
+- **Entities**: 1
+- **Summaries**: 1
 - **Syntheses**: 0
-- **Sources ingested**: 0
-- **High confidence**: 0
+- **Sources ingested**: 2
+- **High confidence**: 3
 - **Medium confidence**: 0
 - **Low confidence**: 0
