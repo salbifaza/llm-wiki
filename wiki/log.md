@@ -1,6 +1,7 @@
 ---
 title: "Activity Log"
 type: log
+updated: 2026-06-15
 ---
 
 # Activity Log
@@ -131,3 +132,25 @@ Each entry follows this format:
 - **Plan vs. actual page count**: The plan_new_pages pre-task listed 6 pages to update (`concepts/hermes-desktop-app`, `entities/release-v0-16-0-surface`, `entities/hermes-agent-release-history`, `concepts/fuzzy-model-picker`, `concepts/session-search`, `concepts/kanban-multi-agent-platform`) — these were the 16-page plan-era page names. The current repo uses different names: `concepts/hermes-desktop-app` does not exist (the official desktop app is `entities/hermes-desktop-app`), `concepts/fuzzy-model-picker` is folded into `concepts/hermes-model-catalog`, `concepts/kanban-multi-agent-platform` is `concepts/hermes-multi-agent-workflow`, and `concepts/session-search` and `entities/hermes-agent-release-history` do not exist yet. The ingest therefore updates 4 actual-existing pages (`entities/hermes-desktop-app`, `concepts/hermes-i18n`, `concepts/hermes-model-catalog`, `concepts/hermes-multi-agent-workflow`) plus the `summaries/hermes-agent-v0160-surface-release` summary to add the cross-link to the new Japanese source.
 - **Confidence**: 1 new page at medium (single community source, third-party tutorial, v0.15.2 version-label discrepancy); 4 updated pages at high (now citing two sources each — the v0.16.0 release notes plus this Japanese guide corroborating the user-facing features).
 - **Lint (planned)**: `kb_lint.py --kb-path /opt/llm-wiki` after this commit is expected to report 42 pages checked, 0 errors, 0 warnings, 0 orphans. The cross-link graph is closed: the new Japanese summary links to 7 existing pages; the 4 updated concept/entity pages all link back to the new summary; the v0.16.0 release summary links to the new summary in its Cross-References block.
+
+### 2026-06-15 03:15 — Ingest: weekly-community-use-cases-june13
+
+- **Source/Trigger**: Vault item `weekly-community-use-cases-june13` (score 67/100, status `approved`, path `ingest_new`). Source: r/hermesagent Friday check-in thread for the week of June 13, 2026 (`/comments/1u3r0o3`) — 27 points, 95 comments, top-voted comment by `nycsavage`.
+- **Pages created** (5 net-new in this ingest):
+  - `wiki/summaries/weekly-community-use-cases-june13.md` — Reddit thread digest (confidence: high — direct source transcription)
+  - `wiki/concepts/hermes-trading-automation.md` — Discord-interfaced options trading bot with three named risk tiers (confidence: medium)
+  - `wiki/concepts/hermes-infrastructure-automation.md` — API discovery + RAG + Paperless-ngx (confidence: medium; two thread commenters — `nycsavage`, `prene1`)
+  - `wiki/concepts/hermes-non-developer-devops.md` — non-developer using Hermes to learn and implement CI/CD (confidence: medium)
+  - `wiki/concepts/hermes-vibe-coding-projects.md` — ad-hoc 3D printer file manager, conversationally iterated (confidence: medium)
+- **Pages updated** (3):
+  - `wiki/entities/hermes-agent.md` — added `## Community Use Cases` section with four wikilinked concept pages; updated `updated:` to 2026-06-15; added Reddit thread to `sources:`.
+  - `wiki/concepts/community-discovery-surfaces.md` — promoted Reddit Friday check-in from implicit to explicit **fourth** community discovery surface (alongside awesome lists, Hermes Atlas, LobeHub); added the four concept pages and the new summary to Related Concepts and Sources; updated `updated:` to 2026-06-15.
+  - `wiki/concepts/hermes-local-inference-deployment.md` — added "Context-window limit on infrastructure-scale tasks" pitfall citing the 8 GB VRAM class model context window and the June 13 thread as the source; updated `updated:` to 2026-06-15; added `[[concepts/hermes-infrastructure-automation]]` to Related Concepts.
+- **Registry updates**: `wiki/index.md` (catalog grew 38 → 43, 4 new concept rows, 1 new summary row, statistics recalculated), `wiki/log.md` (this entry).
+- **Notes**:
+  - The four concept pages are all `confidence: medium` — each is a single anecdotal Reddit-thread report. The trading bot's "profitable day one" claim is unverified and is flagged in the page's Risks section. The infrastructure-automation page is the only one with two-user corroboration (`nycsavage` and `prene1`).
+  - The summary page is `confidence: high` because it is direct source transcription (the thread is the source; nothing is inferred).
+  - Cross-link graph: every new page links to at least one other page in the set. The summary links to all four concept pages. The three updated pages each gain 1+ inbound links from the new concept pages. The four new concept pages all link to [[concepts/community-discovery-surfaces]] (the parent surface) and to [[concepts/hermes-agent-loop]] or [[concepts/hermes-skills-system]] (the substrate).
+  - Taxonomy impact: 17 new tags were registered in the planning phase (3 new categories: Use Case, Domain, Approach). The four concept pages collectively introduce 18 new tag *strings* in their frontmatter (trading-automation, finance, discord, mcp, automation, infrastructure-automation, rag, document-management, discovery, non-developer-devops, learning, onboarding, ci-cd, planning, vibe-coding, side-projects, web-app, file-management, creative-coding, emerging). The existing `community-discovery-surfaces` page gains the `reddit` tag. The `hermes-agent` entity's `updated:` field and `sources:` list are extended.
+  - Branch base was verified clean before any write: `git merge-base main HEAD` returns `c536a1d6` (current main, post-`hermes-agent-mobile-android` merge), not the stale initial state. No sibling-ingest pages will be clobbered on merge.
+  - Lint: `kb_lint.py` was run on the worktree before commit; result in commit body.
