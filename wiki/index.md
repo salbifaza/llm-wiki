@@ -21,6 +21,12 @@ Master catalog of all wiki pages. Every page in the wiki must have an entry here
 | [[concepts/hermes-skills-system\|Hermes Agent Skills System]] | skills, v16, changelog, ecosystem, foundational | high | 2026-06-14 |
 | [[concepts/plugin-architecture\|Plugin Architecture]] | plugins, skills, architecture, extensibility, hooks | medium | 2026-06-14 |
 | [[concepts/community-discovery-surfaces\|Community Discovery Surfaces for Hermes]] | discovery, awesome-lists, community, atlas, marketplace, lobehub, curation | high | 2026-06-14 |
+| [[concepts/hermes-agent-loop\|Hermes Agent Loop]] | agent-loop, execution, delegation, tools, v16, mcp | high | 2026-06-14 |
+| [[concepts/hermes-i18n\|Hermes i18n (Internationalization)]] | i18n, localization, chinese, ui, v16, translation | high | 2026-06-14 |
+| [[concepts/hermes-model-catalog\|Hermes Model Catalog]] | model-catalog, providers, v16, catalog-refresh | high | 2026-06-14 |
+| [[concepts/hermes-multi-agent-workflow\|Hermes Multi-Agent Workflow]] | multi-agent, kanban, workflow, orchestration, scoring-rubric, human-gate | high | 2026-06-14 |
+| [[concepts/hermes-quick-setup\|Hermes Quick Setup]] | setup, quick-start, onboarding, v16, portal, hermes-cli | high | 2026-06-14 |
+| [[concepts/hermes-undo-command\|Hermes /undo Command]] | undo, command, agent-loop, recovery, v16, chat | high | 2026-06-14 |
 
 ## Entities
 
@@ -37,6 +43,9 @@ Master catalog of all wiki pages. Every page in the wiki must have an entry here
 | [[entities/lobehub\|LobeHub]] | marketplace, trending, community, skills, emerging | 2026-06-14 |
 | [[entities/lobehub-trending-marketplace\|LobeHub Hermes Trending Skills Marketplace]] | community, marketplace, skills, discovery, emerging | 2026-06-14 |
 | [[entities/hermes-desktop\|Hermes Desktop]] | desktop, ui, community, multi-agent, well-established | 2026-06-14 |
+| [[entities/hermes-dashboard\|Hermes Dashboard (Web Admin Panel)]] | web, dashboard, admin, mcp, channels, v16, oidc | 2026-06-14 |
+| [[entities/hermes-desktop-app\|Hermes Desktop App]] | desktop, electron, native-app, ui, v16, installer | 2026-06-14 |
+| [[entities/hermes-remote-gateway\|Hermes Remote Gateway]] | gateway, remote, websocket, oauth, v16, multi-profile | 2026-06-14 |
 
 ## Summaries
 
@@ -47,21 +56,24 @@ Master catalog of all wiki pages. Every page in the wiki must have an entry here
 | [[summaries/the-agent-report-188k-stars-90k-skills\|Source Summary — Hermes Agent Crosses 188K GitHub Stars (The Agent Report, June 10, 2026)]] | [the-agent-report](https://the-agent-report.com/2026/06/hermes-agent-188k-stars-90k-skills-ecosystem-june2026) | growth, milestones, skills-hub, discovery, dealroom | 2026-06-14 |
 | [[summaries/medium-tentenco-hermes-desktop-overview\|Source Summary — Hermes Agent Desktop App Overview (Ewan Mak, Medium, June 6, 2026)]] | [medium @tentenco](https://medium.com/@tentenco/hermes-agent-desktop-app-everything-you-need-to-know-about-nous-researchs-self-improving-ai-agent-3cb59bd31e5f) | desktop, ecosystem, growth, security, self-evolution | 2026-06-14 |
 | [[summaries/hermes-ecosystem-188k-stars-90k-skills\|Hermes Agent Ecosystem Reaches 188K GitHub Stars and 90K+ Skills]] | [the-agent-report](https://the-agent-report.com/2026/06/hermes-agent-188k-stars-90k-skills-ecosystem-june2026), [medium @tentenco](https://medium.com/@tentenco/hermes-agent-desktop-app-everything-you-need-to-know-about-nous-researchs-self-improving-ai-agent-3cb59bd31e5f) | skills, community, marketplace, multi-agent, well-established | 2026-06-14 |
+| [[summaries/hermes-agent-v0160-surface-release\|Hermes Agent v0.16.0 — The Surface Release]] | [release notes](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5) | desktop, dashboard, remote-gateway, model-picker, undo, i18n, skills, surface-release | 2026-06-14 |
+| [[summaries/hermes-multi-agent-workflow-overview\|Hermes Multi-Agent Workflow Overview (Tonbi's AI Garage)]] | [transcript](raw/tonbi-hermes-llm-wiki-multiagent-workflow.md) | multi-agent, kanban, workflow, tonbi, video, overview | 2026-06-14 |
 
 ## Syntheses
 
 | Page | Pages Compared | Created |
 |------|----------------|---------|
-| <!-- entries added by LLM during ingest --> | | |
+| [[syntheses/hermes-interfaces-comparison\|Hermes Interfaces Comparison (v0.16.0)]] | [[entities/hermes-desktop-app\|Hermes Desktop App]], [[entities/hermes-dashboard\|Hermes Dashboard]], TUI, CLI, [[concepts/fuzzy model picker]], [[concepts/hermes-i18n]] | 2026-06-14 |
+| [[syntheses/hermes-release-v0160-highlights\|Hermes Release v0.16.0 Highlights]] | All v0.16.0 entities, concepts, summaries | 2026-06-14 |
 
 ## Statistics
 
-- **Total pages**: 25
-- **Concepts**: 9
-- **Entities**: 11
-- **Summaries**: 5
-- **Syntheses**: 0
-- **Sources ingested**: 5
-- **High confidence**: 17
+- **Total pages**: 34
+- **Concepts**: 15
+- **Entities**: 14
+- **Summaries**: 7
+- **Syntheses**: 2
+- **Sources ingested**: 7
+- **High confidence**: 26
 - **Medium confidence**: 8
 - **Low confidence**: 0

@@ -63,3 +63,36 @@ Each entry follows this format:
 - **Pages updated**: `wiki/index.md` (catalog grew 8 → 25), `wiki/log.md` (this entry)
 - **Cross-references resolved**: `concepts/context-engine-plugin-slot` and `entities/hermes-lcm` (created by the sibling `hermes-lcm-lossless-context-management` ingest) now have inbound links from `entities/hermes-agent`, `concepts/hermes-skills-system`, `concepts/hermes-ecosystem-growth`, and `summaries/the-agent-report-188k-stars-90k-skills`. The `concepts/plugin-architecture` page created here is the broader-context complement to the slot-specific `concepts/context-engine-plugin-slot` page.
 - **Notes**: This ingest captures the June 2026 Hermes ecosystem milestone (188K stars / 90K+ skills) and the community-curation infrastructure that emerged alongside it. Detailed Desktop UX coverage is the responsibility of the `hermes-desktop-community-feedback` sibling ingest; this ingest records the Desktop / ecosystem context only (in the `hermes-desktop` entity, which is referenced from the ecosystem page but not deeply documented). Self-evolution and OpenClaw-migration detail is captured in the S2 summary rather than spread across concept pages. The original `kb/ingest/hermes-ecosystem-188k-stars-90k-skills` branch (e0750a3) was abandoned because it had been built off the wiki's initial state and would have deleted sibling-ingest pages (nvidia, nvidia-dgx-spark, ollama, hermes-lcm, hermes-local-inference-deployment, hermes-nvidia-dgx-spark-playbook summary, hermes-lcm-lossless-context-management summary, context-engine-plugin-slot concept) on merge. The deliverable in this commit is the same 17 pages, plus a clean index/log that does not touch the sibling-ingest pages.
+
+### 2026-06-14 — Source Ingest: hermes-agent-v0160-surface-release
+
+- **Source/Trigger**: Hermes Agent v0.16.0 release notes (https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5), score 98/100, status `approved`; raw source `raw/tonbi-hermes-llm-wiki-multiagent-workflow.md` (Tonbi's AI Garage transcript, 2026-06-08) used for the workflow-overview summary
+- **Pages created** (16 total):
+  - entities/hermes-agent.md
+  - entities/hermes-dashboard.md
+  - entities/hermes-desktop-app.md
+  - entities/hermes-remote-gateway.md
+  - concepts/hermes-agent-loop.md
+  - concepts/hermes-i18n.md
+  - concepts/hermes-model-catalog.md
+  - concepts/hermes-multi-agent-workflow.md
+  - concepts/hermes-quick-setup.md
+  - concepts/hermes-skills-system.md
+  - concepts/hermes-undo-command.md
+  - summaries/hermes-agent-v0160-surface-release.md
+  - summaries/hermes-multi-agent-workflow-overview.md
+  - syntheses/hermes-interfaces-comparison.md
+  - syntheses/hermes-release-v0160-highlights.md
+- **Pages updated**: wiki/index.md, wiki/log.md
+- **Notes**: Largest single ingest to date (8 → 24 pages, +16). Branch base was stale (initial wiki state, 8847199) so the prior 16-page commit clobbered the lcm and nvidia-dgx-spark pages on diff — the index/log in the first commit showed 5 pages and deleted the 8 main pages. This commit rebases the branch onto current main and re-emits index.md/log.md with all 24 pages registered. The new `concepts/fuzzy-model-picker` and `concepts/leaner-default-skills` link targets from the original 9-page plan were merged into `concepts/hermes-model-catalog` and `concepts/hermes-skills-system` respectively (no orphaned links in the final tree). All 16 pages are high confidence (two named sources — official v0.16.0 release notes and Tonbi's workflow transcript — and the item file in the vault). Cross-link graph is closed: every page links to at least one other page, and the release-summary page links to all the new entity/concept pages.
+
+### 2026-06-14 — Merge: hermes-agent-v0160-surface-release into main
+
+- **Source/Trigger**: Resolved merge conflicts between ecosystem ingest (HEAD) and v0.16.0 release ingest (kb/ingest/hermes-agent-v0160-surface-release).
+- **Pages updated**: wiki/index.md (merged catalog: 34 total pages from both ingests), wiki/log.md (this entry)
+- **Conflict resolutions**:
+  - `concepts/hermes-skills-system.md`: kept HEAD version (comprehensive ecosystem-based coverage); branch version was narrower v0.16.0-specific page.
+  - `entities/hermes-agent.md`: kept HEAD version (comprehensive project overview); branch version was v0.16.0-focused update.
+  - `index.md`: merged catalog entries from both ingests; deduplicated `hermes-agent` and `hermes-skills-system` entries.
+  - `log.md`: kept both ingest entries.
+- **Notes**: Both ingests independently created `hermes-agent` and `hermes-skills-system` pages. The HEAD (ecosystem ingest) versions were retained as the authoritative pages because they are more comprehensive and draw from two sources each. The branch versions would have overwritten them with narrower v0.16.0-specific content. Statistics recalculated to reflect the merged catalog.
