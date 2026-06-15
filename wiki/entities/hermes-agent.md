@@ -3,12 +3,13 @@ title: "Hermes Agent"
 type: entity
 tags: [agent, open-weights, multi-agent, skills, plugin, official, foundational]
 created: 2026-06-14
-updated: 2026-06-14
+updated: 2026-06-15
 sources:
   - "https://github.com/NousResearch/hermes-agent"
   - "https://the-agent-report.com/2026/06/hermes-agent-188k-stars-90k-skills-ecosystem-june2026"
   - "https://medium.com/@tentenco/hermes-agent-desktop-app-everything-you-need-to-know-about-nous-researchs-self-improving-ai-agent-3cb59bd31e5f"
   - "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5"
+  - "https://www.reddit.com/r/hermesagent/comments/1u3r0o3/what_have_you_done_with_hermes_agent_this_week/"
 confidence: high
 ---
 
@@ -63,8 +64,18 @@ The setup flow has multiple entry points; cross-check against the official docs 
 - MCP servers: register via the MCP catalog in the Web Dashboard.
 - Context engine plugins: install as a Python package and register against the v0.16.0 context engine slot; see [[concepts/context-engine-plugin-slot]] for the slot interface and [[entities/hermes-lcm]] for a working example.
 
-## Related Entities
+## Community Use Cases
 
+The wiki's [[concepts/community-discovery-surfaces]] include the recurring **r/hermesagent Friday check-in thread**, which is the first structured channel for community-built projects. The June 13, 2026 edition (`/comments/1u3r0o3`) collected 95 comments and surfaced four representative use cases that the wiki documents as individual concept pages:
+
+- **[[concepts/hermes-trading-automation]]** — Discord-interfaced options trading bot with three named risk tiers (safe / risky / very risky), with Hermes as the reasoning and execution layer in front of a broker API.
+- **[[concepts/hermes-infrastructure-automation]]** — auto-discovered personal infrastructure APIs, RAG pipeline over the catalogue, and Paperless-ngx-backed document management (corroborated by two thread commenters, `nycsavage` and `prene1`).
+- **[[concepts/hermes-non-developer-devops]]** — a self-described non-developer using Hermes to plan and implement a CI/CD pipeline, treating the agent as a teacher as well as a builder.
+- **[[concepts/hermes-vibe-coding-projects]]** — an ad-hoc, conversationally-iterated 3D printer file manager (organize, preview, tag STL/3MF files), the canonical example of a "vibe coding" side project.
+
+The common pattern across the four: Hermes acts as the **reasoning + glue layer** between a human with a concrete goal and external services (Discord, broker APIs, Paperless-ngx, a 3D printer, a file system) that the human does not want to wire up by hand. The agent loop, the skills system, and the MCP integration surface are the substrate; the human's value-add is goal selection, not infrastructure plumbing. All four use cases are anecdotal (single-thread reports, no published guides or code repos); see [[summaries/weekly-community-use-cases-june13]] for the full source transcription.
+
+## Related Entities
 - [[entities/skills-hub]] — the official skill registry; 90,881 skills as of June 10, 2026.
 - [[entities/hermes-lcm]] *(sibling ingest)* — the community plugin that proved the v0.16.0 context engine slot.
 - [[entities/hermes-atlas]] — community map of 100+ Hermes-related tools.
@@ -73,4 +84,10 @@ The setup flow has multiple entry points; cross-check against the official docs 
 - [[concepts/hermes-skills-system]] — the skills concept.
 - [[concepts/context-engine-plugin-slot]] *(sibling ingest)* — the most prominent new slot.
 - [[concepts/hermes-ecosystem-growth]] — the growth dynamics between February and June 2026.
+- [[concepts/community-discovery-surfaces]] — the three community-maintained indexes (awesome lists, Hermes Atlas, LobeHub marketplace) plus the weekly Reddit thread.
+- [[concepts/hermes-trading-automation]] — community use case: Discord-interfaced options trading bot (June 13 thread).
+- [[concepts/hermes-infrastructure-automation]] — community use case: API discovery + RAG + Paperless-ngx (June 13 thread).
+- [[concepts/hermes-non-developer-devops]] — community use case: non-developer CI/CD with Hermes as teacher (June 13 thread).
+- [[concepts/hermes-vibe-coding-projects]] — community use case: 3D printer file manager, vibe-coded (June 13 thread).
 - [[summaries/hermes-ecosystem-188k-stars-90k-skills]] — the source summary that captured the June 2026 state.
+- [[summaries/weekly-community-use-cases-june13]] — the source summary that captured the four community use cases.
