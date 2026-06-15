@@ -1,17 +1,20 @@
 ---
 title: "Hermes Model Catalog"
 type: concept
-tags: [model-catalog, providers, v16, catalog-refresh]
+tags: [model-catalog, providers, v16, catalog-refresh, japanese, community]
 created: 2026-06-14
-updated: 2026-06-14
+updated: 2026-06-15
 sources:
   - "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5"
+  - "https://note.com/unique_shrew8980/n/nd6bcdf001c6a"
 confidence: high
 ---
 
 ## Definition
 
 The Model Catalog is the system [[entities/hermes-agent]] uses to discover, refresh, and serve model metadata across all configured providers. v0.16.0 increased the refresh cadence from daily to hourly, added support for multi-endpoint providers (grouped under a single row in the picker), and introduced persistence of mid-session model switches to the session database. Several new models were added in v0.16.0, including `deepseek-v4-flash`, `MiniMax-M3` (1M context), `qwen3.7-plus`, and `gemini-3.5-flash`.
+
+A Japanese beginner's guide (bonheur, note.com, June 2026, see [[summaries/note-bonheur-hermes-desktop-japanese-guide]]) reports that **300+ AI models** are reachable through Nous Portal, with **GPT-4o** (OpenAI), **Claude** (Anthropic), and **Gemini** (Google) named as the headline third-party options, plus Ollama / vLLM for local inference. This is consistent with the catalog-based model selection model: Nous Portal aggregates upstream provider catalogs and surfaces them through the picker.
 
 ## How It Works
 
@@ -20,6 +23,7 @@ The Model Catalog is the system [[entities/hermes-agent]] uses to discover, refr
 - **Multi-endpoint grouping**: providers that expose several model endpoints (e.g. OpenRouter listing many models) collapse into a single picker row, with sub-rows per endpoint. Provider descriptions are surfaced.
 - **Persistence**: when a user changes the model mid-session, the new model id is written to the session database. On session resume (after interrupt), the same model is restored.
 - **Nous Tool Gateway**: the catalog always surfaces Nous-hosted Tool Gateway backends when an account is connected, so users can reach Nous models without configuring a separate provider.
+- **Nous Portal aggregation**: per the Japanese beginner's guide, Nous Portal acts as a unified credentialing + catalog layer that exposes hundreds of models (the article claims 300+) through a single sign-in. The catalog treats the Portal like any other provider plugin: its models are added to the picker with their provider metadata, and switching between them in a session is just a normal mid-session model change.
 - **New models in v0.16.0**:
   - `deepseek-v4-flash` — fast DeepSeek model.
   - `MiniMax-M3` — 1M context window.
@@ -32,12 +36,15 @@ The Model Catalog is the system [[entities/hermes-agent]] uses to discover, refr
 - Provider config: list of provider plugins + API keys.
 - Session model field: stored in the session database per session.
 - Nous Tool Gateway: a special provider keyed by the user's Nous account.
+- Nous Portal: a meta-provider that aggregates many upstream model endpoints. Count of reachable models is reported as 300+ by community sources; the canonical count is maintained upstream by Nous Research.
 
 ## When To Use
 
 - Adding a new model: configure the provider; the catalog picks it up on the next refresh (or restart).
 - Verifying that a newly released model is available: check the picker; the model appears within the TTL.
 - Reaching Nous models: sign in with a Nous account; the catalog automatically exposes Nous Tool Gateway models.
+- Reaching third-party models without configuring each provider individually: sign in to Nous Portal once; the catalog exposes all Portal-aggregated models in the picker.
+- Local-only operation: configure an Ollama or vLLM provider; the catalog picks up the locally-served models. Local models have first-class support (provider description, model id, context window all surfaced).
 
 ## Risks & Pitfalls
 
@@ -45,6 +52,8 @@ The Model Catalog is the system [[entities/hermes-agent]] uses to discover, refr
 - Provider outage: if a provider is down, its models remain in the catalog (but the picker will surface a connection error on use). Run `hermes models refresh` to force a refresh.
 - Multi-endpoint confusion: a grouped row may hide the per-endpoint model id; users must expand the row to see the exact id.
 - Persistence scope: the mid-session model switch is per-session; a new session reverts to the profile default model.
+- **Nous Portal count is community-reported**: the "300+ models" figure comes from a third-party Japanese beginner's guide and should be cross-checked against the official Nous Portal page. The exact count moves as new models are added.
+- **Model output language is independent of picker language**: picking a model that does not natively speak the user's language produces responses in the model's training language. Users who want Japanese model output should pick a model with Japanese training coverage (e.g. recent Claude / GPT / Gemini), not just any Portal-aggregated model.
 
 ## Related Concepts
 
@@ -52,8 +61,10 @@ The Model Catalog is the system [[entities/hermes-agent]] uses to discover, refr
 - [[entities/hermes-agent]] — the catalog is part of the core.
 - [[concepts/hermes-quick-setup]] — first-run setup uses the catalog.
 - [[summaries/hermes-agent-v0160-surface-release]] — release context for catalog changes.
+- [[summaries/note-bonheur-hermes-desktop-japanese-guide]] — Japanese beginner's source for the 300+ Portal-models claim and the local-Ollama / vLLM model lineup.
 
 ## Sources
 
 - Hermes Agent v0.16.0 release notes — https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5 (new models, hourly catalog refresh, multi-endpoint provider grouping, mid-session model persistence).
 - Item vault file: `vault/items/hermes-agent-v0160-surface-release.md`.
+- Japanese beginner's guide: https://note.com/unique_shrew8980/n/nd6bcdf001c6a (bonheur, 2026-06) — community report of 300+ Portal-aggregated models and the local-runtime options (Ollama, vLLM).
