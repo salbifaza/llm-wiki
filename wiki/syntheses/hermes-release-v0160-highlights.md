@@ -1,11 +1,12 @@
 ---
 title: "Hermes Release v0.16.0 Highlights"
 type: synthesis
-tags: [release, highlights, v16, surface-release, themes]
+tags: [release, highlights, v16, surface-release, themes, docker]
 created: 2026-06-14
-updated: 2026-06-14
+updated: 2026-06-15
 sources:
   - "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5"
+  - "https://github.com/NousResearch/hermes-agent/pull/46487"
 confidence: high
 ---
 
@@ -21,7 +22,7 @@ A cross-cutting analysis of the v0.16.0 release themes, organized by impact area
 | **Skills system overhaul** | Leaner default skills ([[concepts/hermes-skills-system]]), `environments:` gate, NVIDIA/skills tap, curator pruning, bundled → optional | The default install is sharper; curation workflow is now first-class. |
 | **Multi-agent & kanban** | Cross-profile `@session` links, concurrent multi-profile sessions, delegation `max_spawn_depth` uncapped | The multi-agent workflow ([[concepts/hermes-multi-agent-workflow]]) becomes more capable and more parallel. |
 | **Performance & reliability** | Hourly catalog refresh, compact `read_file`, session optimization for long contexts, progressive tool disclosure, supermemory session-level ingest | Faster, cheaper, more scalable sessions. |
-| **Security & stability** | CVE-2026-48710 (Starlette BadHost) pinned, SSRF hardening, credential stripping in logs, OAuth refresh token rotation, WebSocket ticket re-mint | Production-readiness posture is raised. |
+| **Security & stability** | CVE-2026-48710 (Starlette BadHost) pinned, SSRF hardening, credential stripping in logs, OAuth refresh token rotation, WebSocket ticket re-mint, Dashboard Docker regression fix (PR [#46487](https://github.com/NousResearch/hermes-agent/pull/46487)) | Production-readiness posture is raised; Docker named-profile deployments no longer hit an empty dashboard on reroute. |
 | **Model catalog expansion** | New models: `deepseek-v4-flash`, `MiniMax-M3` (1M context), `qwen3.7-plus`, `gemini-3.5-flash`; multi-endpoint provider grouping | More model choice; longer-context sessions possible (1M). |
 | **Breaking changes** | Spotify skill → plugin, Linear skill → MCP install, `webhook-subscriptions` + `native-mcp` consolidated into `hermes-agent`, removed empty category markers, removed `kanban-codex-lane` skill | Migration required for users on removed skills. |
 
@@ -37,7 +38,7 @@ v0.16.0 is the largest non-breaking release in Hermes Agent's history. The relea
 
 **Breaking changes to watch for**: the Spotify skill → plugin migration, the Linear skill → MCP install migration, and the consolidation of webhook-subscriptions + native-mcp into the main hermes-agent skill. Existing users on these skills need to migrate.
 
-**Production-readiness**: the security work (CVE patch, SSRF hardening, credential stripping, OAuth refresh rotation, WebSocket ticket re-mint) is significant and signals a project that is now ready to be deployed against sensitive data.
+**Production-readiness**: the security work (CVE patch, SSRF hardening, credential stripping, OAuth refresh rotation, WebSocket ticket re-mint) plus the post-release Dashboard Docker regression fix (PR [#46487](https://github.com/NousResearch/hermes-agent/pull/46487), see [[entities/hermes-dashboard]] > Risks & Pitfalls) is significant and signals a project that is now ready to be deployed against sensitive data, including in the published Docker image (`HERMES_HOME=/opt/data`).
 
 **What's missing**: still no built-in Traditional Chinese, Japanese, or any other locale — only English and Simplified Chinese. No community-translation mechanism. No public roadmap for the next release.
 
