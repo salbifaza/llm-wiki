@@ -1,7 +1,7 @@
 ---
 title: "Hermes Agent"
 type: entity
-tags: [agent, open-weights, multi-agent, skills, plugin, official, foundational, docker]
+tags: [agent, open-weights, multi-agent, skills, plugin, official, foundational, zai, zhipu-ai]
 created: 2026-06-14
 updated: 2026-06-15
 sources:
@@ -9,8 +9,8 @@ sources:
   - "https://the-agent-report.com/2026/06/hermes-agent-188k-stars-90k-skills-ecosystem-june2026"
   - "https://medium.com/@tentenco/hermes-agent-desktop-app-everything-you-need-to-know-about-nous-researchs-self-improving-ai-agent-3cb59bd31e5f"
   - "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5"
-  - "https://github.com/NousResearch/hermes-agent/pull/46487"
   - "https://www.reddit.com/r/hermesagent/comments/1u3r0o3/what_have_you_done_with_hermes_agent_this_week/"
+  - "https://github.com/NousResearch/hermes-agent/commit/bff78a3"
 confidence: high
 ---
 
@@ -28,7 +28,7 @@ confidence: high
 - **Launch date:** February 25, 2026.
 - **Headline metric (June 10, 2026):** 188,781 GitHub stars (+23,000 in ~2 weeks).
 - **External recognition:** Dealroom — fastest-growing open-source agent framework of 2026.
-- **Provider/model posture:** provider-agnostic. The agent works with OpenAI, Anthropic, HuggingFace, NVIDIA, Nous Portal, OpenRouter, Ollama, vLLM, and other inference backends.
+- **Provider/model posture:** provider-agnostic. The agent works with OpenAI, Anthropic, HuggingFace, NVIDIA, Z.AI / Zhipu AI, Nous Portal, OpenRouter, Ollama, vLLM, and other inference backends.
 - **Self-improvement:** the agent has a built-in **evaluation layer** that runs after every task, extracts reusable patterns, and stores them as Markdown skills. The self-evolution repository `hermes-agent-self-evolution` formalizes this loop with DSPy + GEPA. TokenMix's April 2026 benchmarks cited by Ewan Mak's Medium article show ~40% reductions in tokens and wall-clock time on similar future tasks for agents carrying 20+ self-created skills (medium confidence; cross-domain generalization is unsolved).
 - **Plugin architecture (v0.16.0):** three main extension surfaces — the **context engine plugin slot** (used by [[entities/hermes-lcm]]), the **MCP integration** for external tools, and the **Skills system** (90,881 skills in the [[entities/skills-hub]] by June 10, 2026).
 - **Multi-agent workflow:** built-in kanban-based multi-agent orchestration. The framework's own maintenance workflow (scout, judge, researcher, ingestor, linter, git-helper profiles coordinating on a shared SQLite kanban board) is the canonical example, captured in the `tonbi-hermes-llm-wiki-multiagent-workflow` raw source.
@@ -36,6 +36,7 @@ confidence: high
 - **Distribution:** the agent itself is free. Costs come from LLM inference; users can bring their own API keys from 20+ supported providers, or subscribe to **Nous Portal** (launched April 27, 2026; $0.10/month free tier, $20/month Plus plan).
 - **Migration story:** the `hermes claw migrate` command imports configurations, memory, skills, API keys, and messaging-platform settings from OpenClaw installations (`~/.openclaw`).
 - **Security posture:** zero disclosed agent-specific CVEs as of April 2026; built-in prompt-injection scanning and credential filtering by default.
+- **Model metadata extensibility:** new models can be added post-release via `agent/model_metadata.py` context length entries. The most recent example is [[summaries/glm-5-2-model-support-with-verified-1m-context-window]] — GLM-5.2 was added after the v0.16.0 tag with a verified 1,048,576-token (1M) context window. The **longest-key-first substring matching** pattern used by the model_metadata fallback ensures post-release additions with distinct context windows do not override older model variants (e.g. GLM-5.2's 1M is matched before the generic `glm` 202K fallback). This is the canonical mechanism for extending the model catalog between releases.
 
 ## How to Use
 
@@ -45,7 +46,7 @@ The setup flow has multiple entry points; cross-check against the official docs 
 
 1. Install the agent: `pip install hermes-agent` (or follow the Desktop installer path on macOS/Windows).
 2. Run `hermes portal` to sign in with Nous Portal, pick a model, and start chatting. This is the **Quick Setup** path designed to get a brand-new user to a first message without reading docs.
-3. Optionally connect a paid model via API key (OpenAI, Anthropic, OpenRouter, etc.).
+3. Optionally connect a paid model via API key (OpenAI, Anthropic, OpenRouter, Z.AI/Zhipu AI, etc.).
 
 ### Full setup (power user)
 
@@ -58,15 +59,6 @@ The setup flow has multiple entry points; cross-check against the official docs 
 1. Create profiles for each agent role (scout, judge, researcher, ingestor, linter, etc.) in `~/.hermes/profiles/`.
 2. Initialize a kanban board (`hermes kanban init`).
 3. Use the Web Dashboard or TUI to dispatch tasks to profiles; agents coordinate via the shared board and human gates.
-
-### Docker deployment
-
-The published Docker image (`nousresearch/hermes-agent:latest`) sets `ENV HERMES_HOME=/opt/data` in its Dockerfile. The agent's root-resolution logic (`get_default_hermes_root()`) handles both standard and Docker layouts:
-
-- **Standard install** (`HERMES_HOME` unset): resolves to `~/.hermes`.
-- **Docker layout** (`HERMES_HOME=/opt/data`): resolves to `/opt/data`, with profiles at `/opt/data/profiles/` and configuration at `/opt/data/config.yaml`.
-
-**Regression note (fixed v0.16.0-post, PR [#46487](https://github.com/NousResearch/hermes-agent/pull/46487))**: in v0.16.0, the unified machine-dashboard reroute ([[entities/hermes-dashboard]]) broke Docker named-profile setups by dropping `HERMES_HOME` from the child environment. The fix pins the rerouted child to the correct machine root via `get_default_hermes_root()`. If you deployed with a named profile on Docker during v0.16.0, upgrade to v0.16.0-post to restore correct dashboard behavior. See [[entities/hermes-dashboard]] > Risks & Pitfalls for the symptom details.
 
 ### Community plugin installation
 
@@ -101,3 +93,5 @@ The common pattern across the four: Hermes acts as the **reasoning + glue layer*
 - [[concepts/hermes-vibe-coding-projects]] — community use case: 3D printer file manager, vibe-coded (June 13 thread).
 - [[summaries/hermes-ecosystem-188k-stars-90k-skills]] — the source summary that captured the June 2026 state.
 - [[summaries/weekly-community-use-cases-june13]] — the source summary that captured the four community use cases.
+- [[entities/zhipu-ai]] — Zhipu AI (智谱AI), the Chinese AI company behind the GLM model family, supported through the `zai` provider plugin.
+- [[summaries/glm-5-2-model-support-with-verified-1m-context-window]] — source summary for the GLM-5.2 post-release addition (verified 1M context window, commit bff78a3).

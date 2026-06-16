@@ -1,12 +1,13 @@
 ---
 title: "Hermes Model Catalog"
 type: concept
-tags: [model-catalog, providers, v16, catalog-refresh, japanese, community]
+tags: [model-catalog, providers, v16, catalog-refresh, japanese, community, post-v0160]
 created: 2026-06-14
 updated: 2026-06-15
 sources:
   - "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5"
   - "https://note.com/unique_shrew8980/n/nd6bcdf001c6a"
+  - "https://github.com/NousResearch/hermes-agent/commit/bff78a3"
 confidence: high
 ---
 
@@ -29,6 +30,8 @@ A Japanese beginner's guide (bonheur, note.com, June 2026, see [[summaries/note-
   - `MiniMax-M3` — 1M context window.
   - `qwen3.7-plus` — Qwen 3.7 series.
   - `gemini-3.5-flash` — Google Gemini 3.5 Flash.
+- **Post-v0.16.0 additions** (landed after the v2026.6.5 tag):
+  - `glm-5.2` — [[entities/zhipu-ai]] / Z.AI model, **verified 1,048,576 token (1M) context window** via needle-in-a-haystack retrieval at 789K prompt tokens on `api.z.ai/api/coding/paas/v4` (zero errors, 2026-06-13). Added in commit bff78a3 (0.16.0-post). Older GLM variants (GLM-5, GLM-5.1, GLM-5v-turbo) remain at the generic 202,752-token fallback. See [[summaries/glm-5-2-model-support-with-verified-1m-context-window]].
 
 ## Key Parameters
 
@@ -37,6 +40,7 @@ A Japanese beginner's guide (bonheur, note.com, June 2026, see [[summaries/note-
 - Session model field: stored in the session database per session.
 - Nous Tool Gateway: a special provider keyed by the user's Nous account.
 - Nous Portal: a meta-provider that aggregates many upstream model endpoints. Count of reachable models is reported as 300+ by community sources; the canonical count is maintained upstream by Nous Research.
+- **Context window resolution**: uses **longest-key-first substring matching** on model id strings. Specific variants (e.g. `glm-5.2` with its 1M context) are matched before generic fallbacks (e.g. `glm` at 202K). This ensures post-release model additions with distinct context windows do not override older variants. Implemented in `agent/model_metadata.py`; pinned by the `test_glm_52_context_1m` unit test.
 
 ## When To Use
 
@@ -45,6 +49,7 @@ A Japanese beginner's guide (bonheur, note.com, June 2026, see [[summaries/note-
 - Reaching Nous models: sign in with a Nous account; the catalog automatically exposes Nous Tool Gateway models.
 - Reaching third-party models without configuring each provider individually: sign in to Nous Portal once; the catalog exposes all Portal-aggregated models in the picker.
 - Local-only operation: configure an Ollama or vLLM provider; the catalog picks up the locally-served models. Local models have first-class support (provider description, model id, context window all surfaced).
+- Long-context tasks (codebase-scale or multi-document RAG): pick a model with a verified 1M context window — `MiniMax-M3` (community-reported) or `glm-5.2` (empirically verified via needle-in-a-haystack at 789K tokens).
 
 ## Risks & Pitfalls
 
@@ -54,6 +59,7 @@ A Japanese beginner's guide (bonheur, note.com, June 2026, see [[summaries/note-
 - Persistence scope: the mid-session model switch is per-session; a new session reverts to the profile default model.
 - **Nous Portal count is community-reported**: the "300+ models" figure comes from a third-party Japanese beginner's guide and should be cross-checked against the official Nous Portal page. The exact count moves as new models are added.
 - **Model output language is independent of picker language**: picking a model that does not natively speak the user's language produces responses in the model's training language. Users who want Japanese model output should pick a model with Japanese training coverage (e.g. recent Claude / GPT / Gemini), not just any Portal-aggregated model.
+- **Context-window reporting depends on provider metadata**: the catalog reports the context length the provider says the model supports, which is sometimes conservative. The `glm-5.2` 1M claim was verified empirically (needle-in-a-haystack at 789K tokens with zero errors); other models' context lengths are accepted from the provider without independent verification.
 
 ## Related Concepts
 
@@ -62,9 +68,12 @@ A Japanese beginner's guide (bonheur, note.com, June 2026, see [[summaries/note-
 - [[concepts/hermes-quick-setup]] — first-run setup uses the catalog.
 - [[summaries/hermes-agent-v0160-surface-release]] — release context for catalog changes.
 - [[summaries/note-bonheur-hermes-desktop-japanese-guide]] — Japanese beginner's source for the 300+ Portal-models claim and the local-Ollama / vLLM model lineup.
+- [[summaries/glm-5-2-model-support-with-verified-1m-context-window]] — source summary for the GLM-5.2 post-release addition and its verified 1M context window.
+- [[entities/zhipu-ai]] — the provider behind the GLM model family surfaced through the `zai` provider plugin.
 
 ## Sources
 
 - Hermes Agent v0.16.0 release notes — https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5 (new models, hourly catalog refresh, multi-endpoint provider grouping, mid-session model persistence).
 - Item vault file: `vault/items/hermes-agent-v0160-surface-release.md`.
 - Japanese beginner's guide: https://note.com/unique_shrew8980/n/nd6bcdf001c6a (bonheur, 2026-06) — community report of 300+ Portal-aggregated models and the local-runtime options (Ollama, vLLM).
+- Commit bff78a3 — https://github.com/NousResearch/hermes-agent/commit/bff78a3 (GLM-5.2 model support with verified 1M context window, post-v0.16.0).
