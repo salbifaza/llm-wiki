@@ -1,13 +1,14 @@
 ---
 title: "Hermes Agent Skills System"
 type: concept
-tags: [skills, v16, changelog, ecosystem, foundational]
+tags: [skills, v16, changelog, ecosystem, foundational, performance, caching]
 created: 2026-06-14
-updated: 2026-06-14
+updated: 2026-06-15
 sources:
   - "https://the-agent-report.com/2026/06/hermes-agent-188k-stars-90k-skills-ecosystem-june2026"
   - "https://medium.com/@tentenco/hermes-agent-desktop-app-everything-you-need-to-know-about-nous-researchs-self-improving-ai-agent-3cb59bd31e5f"
   - "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5"
+  - "https://github.com/NousResearch/hermes-agent/commit/4e6d05c"
 confidence: high
 ---
 
@@ -33,6 +34,8 @@ A skill is a discrete, retrievable behavior. The lifecycle has four phases.
 **4. Curator maintenance.** The **Curator** is an in-Hermes process that continuously grades, prunes, and consolidates the Hub catalog. Without it, the 90,881-skill catalog would degrade into noise; with it, the catalog is the load-bearing infrastructure for the skills system as a whole. The v0.16.0 release added Curator-driven pruning of built-in skills; the change is visible in the release notes' "leaner default skills" framing.
 
 Skills are also subject to **versioning and auditability**. The Hub tracks which version of which skill came from which registry at which timestamp; the trust signal for a skill is the union of (a) the registry's trust level and (b) the skill's own audit history.
+
+**5. Cold-start config caching (v0.16.0-post).** With the Hub scaled to ~90K skills, the per-process startup cost of reading and YAML-parsing `~/.hermes/config.yaml` from inside `agent/skill_utils.py` became the dominant cost of the `hermes` CLI cold start. Commit `4e6d05c` (v0.16.0-post) refactors three independent config-loading sites in `skill_utils.py` to share a single `_load_raw_config()` helper backed by a module-level `(config_path_str, mtime_ns) -> parsed_dict` cache. The savings are most visible in the [[concepts/hermes-quick-setup]] first-run flow and the [[concepts/hermes-agent-loop]] startup path; see [[concepts/skill-config-caching]] for the implementation pattern and its tradeoffs.
 
 ## Key Parameters
 
@@ -73,6 +76,9 @@ It is **not** the right surface when:
 - [[concepts/hermes-ecosystem-growth]] — the growth dynamics of the framework + community; the skills system is the highest-velocity community surface.
 - [[concepts/plugin-architecture]] — the broader v0.16.0 extension-point model of which the skills system is the largest surface.
 - [[concepts/context-engine-plugin-slot]] *(sibling ingest)* — the other major plugin-architecture surface; complementary to skills.
+- [[concepts/skill-config-caching]] *(v0.16.0-post sibling)* — the in-process cache pattern in `skill_utils.py` that reduces cold-start cost as the Hub scales.
+- [[concepts/hermes-quick-setup]] — the first-run onboarding path that benefits from the cold-start savings.
+- [[concepts/hermes-agent-loop]] — the runtime path; `skill_utils.py` is imported at agent-loop module load.
 - [[entities/skills-hub]] — the official registry whose size, trusted-tap composition, and Curator behavior are the main skills-system signals.
 - [[entities/lobehub-trending-marketplace]] — a community meta-layer that surfaces trending skills from the Hub.
 - [[entities/hermes-agent]] — the main project whose plugin architecture this page belongs to.
@@ -82,3 +88,4 @@ It is **not** the right surface when:
 - *The Agent Report* — "Hermes Agent: 188K GitHub Stars & 90K+ Skills Hub" (June 10, 2026). The Skills Hub size, trusted-tap composition, Curator, auto-refresh cadence, and "versioned, auditable artifacts" framing.
 - Ewan Mak, Medium — "Hermes Agent Desktop App" (June 6, 2026). The self-evolution flow: evaluation layer → pattern extraction → Markdown skill file → SQLite FTS + LLM summarization retrieval. The 40%-efficiency claim for agents with 20+ self-created skills.
 - Hermes Agent v2026.6.5 release notes (NousResearch/hermes-agent, GitHub releases). The NVIDIA/skills trusted-tap addition in v0.16.0 and the Curator-driven pruning of built-in skills.
+- Commit `4e6d05c` in `NousResearch/hermes-agent` (v0.16.0-post). The shared, module-level raw-config cache in `agent/skill_utils.py`. Adds the `_load_raw_config()` helper, keys the cache on `(config_path_str, mtime_ns)`, and explicitly avoids importing from `hermes_cli.config` to keep the module lightweight. The primary motivation: ~120 skills × redundant YAML parse dominated `hermes` cold start.
