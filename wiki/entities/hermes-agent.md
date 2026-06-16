@@ -1,7 +1,7 @@
 ---
 title: "Hermes Agent"
 type: entity
-tags: [agent, open-weights, multi-agent, skills, plugin, official, foundational]
+tags: [agent, open-weights, multi-agent, skills, plugin, official, foundational, docker]
 created: 2026-06-14
 updated: 2026-06-15
 sources:
@@ -9,6 +9,7 @@ sources:
   - "https://the-agent-report.com/2026/06/hermes-agent-188k-stars-90k-skills-ecosystem-june2026"
   - "https://medium.com/@tentenco/hermes-agent-desktop-app-everything-you-need-to-know-about-nous-researchs-self-improving-ai-agent-3cb59bd31e5f"
   - "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5"
+  - "https://github.com/NousResearch/hermes-agent/pull/46487"
   - "https://www.reddit.com/r/hermesagent/comments/1u3r0o3/what_have_you_done_with_hermes_agent_this_week/"
 confidence: high
 ---
@@ -57,6 +58,15 @@ The setup flow has multiple entry points; cross-check against the official docs 
 1. Create profiles for each agent role (scout, judge, researcher, ingestor, linter, etc.) in `~/.hermes/profiles/`.
 2. Initialize a kanban board (`hermes kanban init`).
 3. Use the Web Dashboard or TUI to dispatch tasks to profiles; agents coordinate via the shared board and human gates.
+
+### Docker deployment
+
+The published Docker image (`nousresearch/hermes-agent:latest`) sets `ENV HERMES_HOME=/opt/data` in its Dockerfile. The agent's root-resolution logic (`get_default_hermes_root()`) handles both standard and Docker layouts:
+
+- **Standard install** (`HERMES_HOME` unset): resolves to `~/.hermes`.
+- **Docker layout** (`HERMES_HOME=/opt/data`): resolves to `/opt/data`, with profiles at `/opt/data/profiles/` and configuration at `/opt/data/config.yaml`.
+
+**Regression note (fixed v0.16.0-post, PR [#46487](https://github.com/NousResearch/hermes-agent/pull/46487))**: in v0.16.0, the unified machine-dashboard reroute ([[entities/hermes-dashboard]]) broke Docker named-profile setups by dropping `HERMES_HOME` from the child environment. The fix pins the rerouted child to the correct machine root via `get_default_hermes_root()`. If you deployed with a named profile on Docker during v0.16.0, upgrade to v0.16.0-post to restore correct dashboard behavior. See [[entities/hermes-dashboard]] > Risks & Pitfalls for the symptom details.
 
 ### Community plugin installation
 

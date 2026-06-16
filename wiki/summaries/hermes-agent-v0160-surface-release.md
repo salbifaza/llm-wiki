@@ -1,11 +1,12 @@
 ---
 title: "Hermes Agent v0.16.0 — The Surface Release"
 type: summary
-tags: [release, v16, surface-release, changelog, japanese, discrepancy]
+tags: [release, v16, surface-release, changelog, japanese, discrepancy, docker]
 created: 2026-06-14
 updated: 2026-06-15
 sources:
   - "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5"
+  - "https://github.com/NousResearch/hermes-agent/pull/46487"
   - "https://note.com/unique_shrew8980/n/nd6bcdf001c6a"
 confidence: high
 ---
@@ -27,6 +28,7 @@ confidence: high
 - **New models**: `deepseek-v4-flash`, `MiniMax-M3` (1M context), `qwen3.7-plus`, `gemini-3.5-flash`.
 - **Multi-agent / kanban improvements**: cross-profile `@session` links, concurrent multi-profile sessions, improved claim semantics. The same Kanban state machine (`To Do → In Progress → Done`) and zombie-detection that powers the multi-profile workflow is also surfaced to end users through the desktop app's sub-agent delegation: crashed sub-agents have their tasks auto-reassigned, non-responsive sub-agents ("ゾンビ" in the Japanese community term) are excluded from the active set.
 - **API changes**: progressive tool disclosure for MCP and plugin tools; delegation `max_spawn_depth` uncapped (floor 1, no ceiling); supermemory session-level ingest.
+- **Post-v0.16.0 Fix: Dashboard Docker regression (PR [#46487](https://github.com/NousResearch/hermes-agent/pull/46487))**: the unified machine-dashboard reroute in v0.16.0 assumed the child process would always bind to `$HOME/.hermes`. In the published Docker image (`HERMES_HOME=/opt/data`), this caused the rerouted dashboard to resolve to an empty `/opt/data/.hermes`, showing no profiles (since real profiles live under `/opt/data/profiles/`) and triggering a loop in the "Update Hermes" button (the Docker install-method stamp at `/opt/data/.install_method` was unreachable from the misresolved home). **Fix**: resolve the machine root explicitly via `get_default_hermes_root()` instead of dropping `HERMES_HOME` from the child environment. Changes confined to `cmd_dashboard` in `hermes_cli/main.py`. No-op for standard (non-Docker) installs. See [[entities/hermes-dashboard]] > Risks & Pitfalls for the full failure mode.
 - **Community recognition**: 170 contributors, including first-time contributors from the broader open-source AI tooling community.
 
 ### Discrepancy: desktop launch version
