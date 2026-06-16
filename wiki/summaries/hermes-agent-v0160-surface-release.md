@@ -1,13 +1,13 @@
 ---
 title: "Hermes Agent v0.16.0 — The Surface Release"
 type: summary
-tags: [release, v16, surface-release, changelog, japanese, discrepancy, docker]
+tags: [release, v16, surface-release, changelog, japanese, discrepancy, post-v0160]
 created: 2026-06-14
 updated: 2026-06-15
 sources:
   - "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5"
-  - "https://github.com/NousResearch/hermes-agent/pull/46487"
   - "https://note.com/unique_shrew8980/n/nd6bcdf001c6a"
+  - "https://github.com/NousResearch/hermes-agent/commit/bff78a3"
 confidence: high
 ---
 
@@ -28,8 +28,8 @@ confidence: high
 - **New models**: `deepseek-v4-flash`, `MiniMax-M3` (1M context), `qwen3.7-plus`, `gemini-3.5-flash`.
 - **Multi-agent / kanban improvements**: cross-profile `@session` links, concurrent multi-profile sessions, improved claim semantics. The same Kanban state machine (`To Do → In Progress → Done`) and zombie-detection that powers the multi-profile workflow is also surfaced to end users through the desktop app's sub-agent delegation: crashed sub-agents have their tasks auto-reassigned, non-responsive sub-agents ("ゾンビ" in the Japanese community term) are excluded from the active set.
 - **API changes**: progressive tool disclosure for MCP and plugin tools; delegation `max_spawn_depth` uncapped (floor 1, no ceiling); supermemory session-level ingest.
-- **Post-v0.16.0 Fix: Dashboard Docker regression (PR [#46487](https://github.com/NousResearch/hermes-agent/pull/46487))**: the unified machine-dashboard reroute in v0.16.0 assumed the child process would always bind to `$HOME/.hermes`. In the published Docker image (`HERMES_HOME=/opt/data`), this caused the rerouted dashboard to resolve to an empty `/opt/data/.hermes`, showing no profiles (since real profiles live under `/opt/data/profiles/`) and triggering a loop in the "Update Hermes" button (the Docker install-method stamp at `/opt/data/.install_method` was unreachable from the misresolved home). **Fix**: resolve the machine root explicitly via `get_default_hermes_root()` instead of dropping `HERMES_HOME` from the child environment. Changes confined to `cmd_dashboard` in `hermes_cli/main.py`. No-op for standard (non-Docker) installs. See [[entities/hermes-dashboard]] > Risks & Pitfalls for the full failure mode.
 - **Community recognition**: 170 contributors, including first-time contributors from the broader open-source AI tooling community.
+- **Post-release model addition (0.16.0-post)**: After the v2026.6.5 tag, `glm-5.2` ([[entities/zhipu-ai]] / Z.AI) was added in commit bff78a3 with a **verified 1,048,576 token (1M) context window** (needle-in-a-haystack retrieval at 789K prompt tokens, zero errors on `api.z.ai/api/coding/paas/v4`). The addition used the **longest-key-first substring matching** pattern in `agent/model_metadata.py` to ensure older GLM variants (GLM-5, GLM-5.1, GLM-5v-turbo) continued to resolve to the generic 202,752-token fallback. This is the canonical example of post-v0.16.0 model extensibility. See [[summaries/glm-5-2-model-support-with-verified-1m-context-window]] for full details.
 
 ### Discrepancy: desktop launch version
 
@@ -52,12 +52,14 @@ A Japanese beginner's guide ([[summaries/note-bonheur-hermes-desktop-japanese-gu
 - [[entities/hermes-desktop-app]]
 - [[entities/hermes-dashboard]]
 - [[entities/hermes-remote-gateway]]
+- [[entities/zhipu-ai]] — the Chinese AI company behind the GLM model family; their GLM-5.2 was added post-release via the `zai` provider plugin (commit bff78a3).
 
 ## Cross-References
 
 - [[syntheses/hermes-interfaces-comparison]] — comparison of all four Hermes interfaces as of v0.16.0
 - [[syntheses/hermes-release-v0160-highlights]] — cross-cutting analysis of v0.16.0 themes and breaking changes
 - [[summaries/note-bonheur-hermes-desktop-japanese-guide]] — first Japanese-language beginner's guide; corroborates desktop-app features and the sub-agent / Kanban / zombie-detection pattern; flags the v0.15.2 vs v0.16.0 version-label discrepancy.
+- [[summaries/glm-5-2-model-support-with-verified-1m-context-window]] — post-release source summary for the GLM-5.2 addition and its verified 1M context window (commit bff78a3, 0.16.0-post).
 
 ## Source Metadata
 
@@ -66,4 +68,5 @@ A Japanese beginner's guide ([[summaries/note-bonheur-hermes-desktop-japanese-gu
 - **Date**: 2026-06-05.
 - **Tag**: v2026.6.5.
 - **URL**: https://github.com/NousResearch/hermes-agent/releases/tag/v2026.6.5
+- **Post-release additions**: Commit bff78a3 (2026-06-13, GLM-5.2 with verified 1M context window) — added after the v0.16.0 tag. Documented in [[summaries/glm-5-2-model-support-with-verified-1m-context-window]].
 - **Discrepancy source**: Japanese beginner's guide, https://note.com/unique_shrew8980/n/nd6bcdf001c6a (bonheur, 2026-06) — claims v0.15.2 / 2026-06-02 for the desktop app launch. Recorded here as a community-side medium-confidence discrepancy. The wiki's authoritative version is v0.16.0 / 2026-06-05 from the official release notes.
